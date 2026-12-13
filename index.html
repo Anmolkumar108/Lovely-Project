@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#100C18" />
+  <meta
+    name="description"
+    content="A Little Something For You — An interactive romantic short-film experience crafted by Anmol for Divya Vishwakarma."
+  />
+  <title>A Little Something For You ❤️</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- GSAP (non-blocking optional enhancement with native fallback in JS) -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    async
+  ></script>
+</head>
+<body class="is-loading">
+  <!-- Preloader Curtain -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-orb"></span>
+      <p class="preloader-text">A little world is waking up...</p>
+    </div>
+  </div>
+
+  <!-- Atmospheric Background -->
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="starfield-canvas" class="starfield-canvas"></canvas>
+    <div class="ambient-glow glow-purple"></div>
+    <div class="ambient-glow glow-pink"></div>
+    <div class="cinema-vignette"></div>
+  </div>
+
+  <!-- Top Cinema HUD -->
+  <header class="cinema-hud">
+    <div class="chapter-indicator" aria-live="polite">
+      <span id="chapter-number" class="chapter-number">01</span>
+      <span class="chapter-divider">/</span>
+      <span class="chapter-total">06</span>
+      <span id="chapter-title" class="chapter-title">The Beginning</span>
+      <ol class="chapter-dots" aria-hidden="true">
+        <li class="chapter-dot is-active" data-step="1"></li>
+        <li class="chapter-dot" data-step="2"></li>
+        <li class="chapter-dot" data-step="3"></li>
+        <li class="chapter-dot" data-step="4"></li>
+        <li class="chapter-dot" data-step="5"></li>
+        <li class="chapter-dot" data-step="6"></li>
+      </ol>
+    </div>
+
+    <!-- Optional Background Music Controls -->
+    <div id="music-controls" class="music-controls" role="region" aria-label="Background music controls">
+      <button
+        id="music-toggle-btn"
+        class="music-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Play background music"
+      >
+        <span class="music-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span id="music-toggle-label" class="music-label">Play music</span>
+      </button>
+
+      <button
+        id="music-mute-btn"
+        class="music-icon-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Mute audio"
+        title="Mute / Unmute"
+      >
+        <svg class="icon-volume-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-volume-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <span id="music-status" class="sr-only" aria-live="polite">Music paused</span>
+
+      <audio id="bg-music" loop preload="none">
+        <source src="assets/audio/ambient-theme.wav" type="audio/wav" />
+      </audio>
+    </div>
+  </header>
+
+  <!-- Main Scroll-Free Story Stage -->
+  <main id="story-stage" class="story-stage">
+    <!-- SCENE 01 — WELCOME SCREEN -->
+    <section
+      id="scene-1"
+      class="scene is-active"
+      data-scene="1"
+      data-title="Welcome"
+      aria-labelledby="scene-1-heading"
+    >
+      <div class="scene-content scene-intro">
+        <p class="eyebrow reveal-item">A LITTLE SOMETHING FOR YOU ✨</p>
+        <h1 id="scene-1-heading" class="hero-title reveal-item">
+          Hey, Divya <span class="heart-accent" aria-hidden="true">❤️</span>
+        </h1>
+        <p class="story-copy reveal-item">
+          Someone built a tiny corner of the internet<br />
+          just to tell you something special...
+        </p>
+        <div class="scene-actions reveal-item">
+          <button id="btn-begin" class="btn btn-primary" type="button">
+            <span>Begin the journey</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <button id="hint-play-music" class="music-prompt-btn reveal-item" type="button">
+          🎵 Tap here to turn on soft music for the full feel
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 02 — A LITTLE SECRET -->
+    <section
+      id="scene-2"
+      class="scene"
+      data-scene="2"
+      data-title="A Little Secret"
+      aria-labelledby="scene-2-heading"
+      hidden
+    >
+      <div class="scene-content scene-envelope-wrap">
+        <h2 id="scene-2-heading" class="sr-only">A Little Secret</h2>
+
+        <div
+          id="envelope"
+          class="envelope"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-controls="secret-letter"
+          aria-label="Tap to open the envelope and read the letter"
+        >
+          <div class="envelope-glow" aria-hidden="true"></div>
+          <div class="envelope-back"></div>
+
+          <article id="secret-letter" class="letter-card" aria-hidden="true">
+            <div class="letter-card-inner">
+              <p class="letter-salutation">Dear Divya,</p>
+              <p class="letter-paragraph">
+                There’s something I’ve been wanting to share with you for a while now.
+              </p>
+              <p class="letter-paragraph">
+                Sometimes, the most genuine feelings are the hardest to put into words.
+              </p>
+              <p class="letter-paragraph">
+                So, I decided to build a little world of my own to say it the right way.
+              </p>
+              <p class="letter-signature">
+                Crafted with a lot of care and a little bit of courage, by Anmol.
+              </p>
+            </div>
+          </article>
+
+          <div class="envelope-flap-left" aria-hidden="true"></div>
+          <div class="envelope-flap-right" aria-hidden="true"></div>
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-flap-top" aria-hidden="true">
+            <span class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor">
+                <path d="M16 26.2S6 19.6 6 12.6C6 9.4 8.5 7 11.6 7c1.8 0 3.4.9 4.4 2.4C17 7.9 18.6 7 20.4 7 23.5 7 26 9.4 26 12.6c0 7-10 13.6-10 13.6z" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <p id="envelope-hint" class="interaction-hint">Tap the envelope to open</p>
+
+        <div id="scene-2-actions" class="scene-actions is-concealed">
+          <button id="btn-scene-2-continue" class="btn btn-primary" type="button" disabled>
+            <span>Unlock the secret</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03 — HOW YOU MAKE ME FEEL -->
+    <section
+      id="scene-3"
+      class="scene"
+      data-scene="3"
+      data-title="How You Make Me Feel"
+      aria-labelledby="scene-3-heading"
+      hidden
+    >
+      <div class="scene-content scene-feelings">
+        <h2 id="scene-3-heading" class="sr-only">How You Make Me Feel</h2>
+
+        <div class="heart-emblem reveal-item" aria-hidden="true">
+          <div class="heart-halo"></div>
+          <svg class="glowing-heart-svg" viewBox="0 0 120 110" width="84" height="76">
+            <defs>
+              <linearGradient id="feelingsHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F19ABD" />
+                <stop offset="55%" stop-color="#E2A4D8" />
+                <stop offset="100%" stop-color="#C8A9E8" />
+              </linearGradient>
+              <filter id="heartSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              class="heart-outline"
+              d="M60 95C60 95 16 67 16 37C16 23.5 26.5 13 39.8 13C48.3 13 55.6 17.5 60 24.4C64.4 17.5 71.7 13 80.2 13C93.5 13 104 23.5 104 37C104 67 60 95 60 95Z"
+              fill="url(#feelingsHeartGrad)"
+              fill-opacity="0.22"
+              stroke="url(#feelingsHeartGrad)"
+              stroke-width="2.2"
+              filter="url(#heartSoftGlow)"
+            />
+          </svg>
+        </div>
+
+        <div class="poetic-stanzas">
+          <p class="stanza reveal-item">
+            I don’t know the exact moment it happened,<br />
+            but talking to you quickly became the best part of my day.
+          </p>
+          <p class="stanza reveal-item">
+            Your smile and your presence have this effortless magic—<br />
+            they make even the simplest moments feel warm and unforgettable.
+          </p>
+          <p class="stanza reveal-item stanza-highlight">
+            Somewhere along the way, you stopped being just someone I talk to,<br />
+            and became someone I truly care about and want to keep close.
+          </p>
+        </div>
+
+        <!-- Interactive Psychological Touch: 3 Quiet Things Noticed -->
+        <div class="notice-section reveal-item" aria-label="Three quiet things I notice about you">
+          <p class="notice-caption">Tap each little card</p>
+          <div class="notice-cards">
+            <button class="notice-card" type="button" aria-pressed="false">
+              <span class="notice-front">01 · Your Smile ✨</span>
+              <span class="notice-back">It quietly turns an ordinary day into my favorite memory.</span>
+            </button>
+            <button class="notice-card" type="button" aria-pressed="false">
+              <span class="notice-front">02 · Your Vibe 🌸</span>
+              <span class="notice-back">Talking with you feels calm, easy, and completely real.</span>
+            </button>
+            <button class="notice-card" type="button" aria-pressed="false">
+              <span class="notice-front">03 · Your Presence 💫</span>
+              <span class="notice-back">You make small moments feel warmer without even trying.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scene-actions reveal-item">
+          <button id="btn-scene-3-continue" class="btn btn-primary" type="button">
+            <span>Continue</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04 — THE CODER'S CONFESSION -->
+    <section
+      id="scene-4"
+      class="scene"
+      data-scene="4"
+      data-title="The Coder's Confession"
+      aria-labelledby="scene-4-heading"
+      hidden
+    >
+      <div class="scene-content scene-developer">
+        <p class="eyebrow reveal-item">WRITTEN IN THE LANGUAGE I KNOW BEST</p>
+        <h2 id="scene-4-heading" class="section-heading reveal-item">
+          The Coder's Confession
+        </h2>
+
+        <div class="code-window reveal-item" role="region" aria-label="Romantic Python code confession">
+          <div class="code-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot-rose"></span>
+              <span class="dot-lavender"></span>
+              <span class="dot-plum"></span>
+            </div>
+            <span class="code-filename">my_feelings.py</span>
+            <button id="btn-skip-typing" class="code-skip-btn" type="button">
+              Show all
+            </button>
+          </div>
+
+          <div class="code-editor-body">
+            <div id="code-line-numbers" class="code-line-numbers" aria-hidden="true"></div>
+            <pre class="code-pre" aria-hidden="true"><code id="code-output"></code><span id="code-cursor" class="code-cursor"></span></pre>
+            <pre class="sr-only">
+class MyFeelings:
+    for_whom = "Divya Vishwakarma ❤️"
+    vibe = "Pure, genuine &amp; caring"
+    favorite_moment = "Every time you smile"
+    pressure = None  # Your comfort always comes first
+
+    def ask(self):
+        return "Can I be the reason behind your smile, starting today?"
+            </pre>
+          </div>
+        </div>
+
+        <div id="scene-4-actions" class="scene-actions is-concealed">
+          <button id="btn-scene-4-continue" class="btn btn-primary" type="button" disabled>
+            <span>Continue</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 05 — THE BIG QUESTION -->
+    <section
+      id="scene-5"
+      class="scene"
+      data-scene="5"
+      data-title="The Big Question"
+      aria-labelledby="scene-5-heading"
+      hidden
+    >
+      <div class="scene-content scene-question">
+        <div class="heart-emblem heart-emblem-grand" aria-hidden="true">
+          <div class="heart-halo heart-halo-grand"></div>
+          <svg class="glowing-heart-svg" viewBox="0 0 120 110" width="96" height="88">
+            <defs>
+              <linearGradient id="questionHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F19ABD" />
+                <stop offset="100%" stop-color="#C8A9E8" />
+              </linearGradient>
+            </defs>
+            <path
+              class="heart-outline"
+              d="M60 95C60 95 16 67 16 37C16 23.5 26.5 13 39.8 13C48.3 13 55.6 17.5 60 24.4C64.4 17.5 71.7 13 80.2 13C93.5 13 104 23.5 104 37C104 67 60 95 60 95Z"
+              fill="url(#questionHeartGrad)"
+              fill-opacity="0.28"
+              stroke="url(#questionHeartGrad)"
+              stroke-width="2.4"
+            />
+          </svg>
+        </div>
+
+        <p id="question-prelude" class="question-prelude">
+          Before you answer... take a deep breath.<br />
+          So, here is my heart, written in plain words...
+        </p>
+
+        <div id="question-reveal" class="question-reveal">
+          <h2 id="scene-5-heading" class="question-title">
+            <span class="question-name">Divya,</span>
+            Would you like to give us a chance<br />
+            to write our own beautiful story together?
+          </h2>
+
+          <div class="choice-group" role="group" aria-label="Your honest response">
+            <button
+              class="btn btn-choice btn-choice-yes"
+              type="button"
+              data-choice="yes"
+            >
+              Yes, I'd love to ❤️
+            </button>
+            <button
+              class="btn btn-choice btn-choice-slow"
+              type="button"
+              data-choice="slow"
+            >
+              Let's talk &amp; take it slow 🌷
+            </button>
+            <button
+              class="btn btn-choice btn-choice-time"
+              type="button"
+              data-choice="time"
+            >
+              I need a little time ✨
+            </button>
+            <button
+              class="btn btn-choice btn-choice-no"
+              type="button"
+              data-choice="no"
+            >
+              No, thank you
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 06 — PERSONALIZED ENDINGS & INSTAGRAM REPLY -->
+    <section
+      id="scene-6"
+      class="scene"
+      data-scene="6"
+      data-title="From My Heart"
+      aria-live="polite"
+      hidden
+    >
+      <div class="scene-content scene-ending">
+        <!-- ENDING A: YES -->
+        <article id="ending-yes" class="ending-panel" hidden>
+          <div class="ending-emblem" aria-hidden="true">
+            <div class="heart-halo heart-halo-celebrate"></div>
+            <svg class="glowing-heart-svg" viewBox="0 0 120 110" width="88" height="80">
+              <path
+                d="M60 95C60 95 16 67 16 37C16 23.5 26.5 13 39.8 13C48.3 13 55.6 17.5 60 24.4C64.4 17.5 71.7 13 80.2 13C93.5 13 104 23.5 104 37C104 67 60 95 60 95Z"
+                fill="rgba(241, 154, 189, 0.3)"
+                stroke="#F19ABD"
+                stroke-width="2.4"
+              />
+            </svg>
+          </div>
+          <h2 class="ending-title">You just made my whole world brighter! ❤️</h2>
+          <p class="ending-copy">
+            Thank you for trusting me with your heart, Divya.
+          </p>
+          <p class="ending-copy ending-copy-soft">
+            No rush, no pressure—just us, taking things one sweet step at a time,
+            caring for each other, and making memories worth keeping forever. ✨
+          </p>
+        </article>
+
+        <!-- ENDING B: TAKE IT SLOW -->
+        <article id="ending-slow" class="ending-panel" hidden>
+          <div class="ending-emblem" aria-hidden="true">
+            <div class="petal-halo"></div>
+            <svg class="petal-svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
+              <path
+                d="M40 14C48 26 52 37 40 54C28 37 32 26 40 14Z"
+                fill="rgba(200, 169, 232, 0.25)"
+                stroke="#C8A9E8"
+                stroke-width="1.8"
+              />
+              <path
+                d="M40 54C24 50 18 40 16 28C29 30 37 39 40 54Z"
+                fill="rgba(241, 154, 189, 0.2)"
+                stroke="#F19ABD"
+                stroke-width="1.6"
+              />
+              <path
+                d="M40 54C56 50 62 40 64 28C51 30 43 39 40 54Z"
+                fill="rgba(241, 154, 189, 0.2)"
+                stroke="#F19ABD"
+                stroke-width="1.6"
+              />
+            </svg>
+          </div>
+          <h2 class="ending-title">Let’s take it slow, Divya. 🌷</h2>
+          <p class="ending-copy">
+            I’d genuinely love to talk more and let things grow naturally.
+          </p>
+          <p class="ending-copy ending-copy-soft">
+            No expectations, no rush—just getting to know each other comfortably,
+            one honest conversation at a time. ✨
+          </p>
+        </article>
+
+        <!-- ENDING C: NEED TIME -->
+        <article id="ending-time" class="ending-panel" hidden>
+          <div class="ending-emblem" aria-hidden="true">
+            <div class="star-halo"></div>
+            <svg class="star-crest-svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
+              <path
+                d="M40 12L44.8 35.2L68 40L44.8 44.8L40 68L35.2 44.8L12 40L35.2 35.2L40 12Z"
+                fill="rgba(200, 169, 232, 0.2)"
+                stroke="#C8A9E8"
+                stroke-width="1.8"
+              />
+            </svg>
+          </div>
+          <h2 class="ending-title">Of course, Divya. ✨</h2>
+          <p class="ending-copy">
+            Take all the time you need. There is absolutely no pressure.
+          </p>
+          <p class="ending-copy ending-copy-soft">
+            Your comfort and peace of mind always come first,
+            and I truly respect that.
+          </p>
+        </article>
+
+        <!-- ENDING D: NO -->
+        <article id="ending-no" class="ending-panel" hidden>
+          <div class="ending-emblem" aria-hidden="true">
+            <div class="star-halo"></div>
+            <svg class="star-crest-svg" viewBox="0 0 80 80" width="70" height="70" fill="none">
+              <circle cx="40" cy="40" r="22" fill="rgba(200, 169, 232, 0.14)" stroke="#C8A9E8" stroke-width="1.6" />
+              <path d="M40 27L42.8 37.2L53 40L42.8 42.8L40 53L37.2 42.8L27 40L37.2 37.2L40 27Z" fill="#F19ABD" fill-opacity="0.65" />
+            </svg>
+          </div>
+          <h2 class="ending-title">Thank you for being honest, Divya.</h2>
+          <p class="ending-copy">
+            I genuinely respect your feelings and value the honesty between us.
+          </p>
+          <p class="ending-copy ending-copy-soft">
+            I hope life brings you endless happiness and beautiful moments. Take care. ❤️
+          </p>
+        </article>
+
+        <!-- Transparent Instagram DM Share Box -->
+        <div class="ig-share-box">
+          <p class="ig-share-hint">
+            Want to share your answer directly in our Instagram chat?
+          </p>
+          <button id="btn-send-instagram" class="btn btn-instagram" type="button">
+            <span>Tell Anmol on Instagram</span>
+            <span aria-hidden="true">💌</span>
+          </button>
+          <p id="ig-copy-feedback" class="ig-copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ending-footer-actions">
+          <button id="btn-replay" class="btn btn-ghost" type="button">
+            ↺ Watch from the beginning
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Signature & Hidden Easter Egg -->
+  <footer class="cinema-footer">
+    <p class="footer-dedication">
+      Someone took the time to create this little world just for you.
+    </p>
+    <p class="footer-credit">
+      Made with care by Anmol Singh
+      <button
+        id="easter-egg-trigger"
+        class="easter-egg-btn"
+        type="button"
+        aria-label="A quiet hidden note"
+        title="P.S. A quiet thought"
+      >
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+          <path d="M12 20.5S4 15.2 4 9.6C4 6.9 6.1 4.8 8.7 4.8c1.5 0 2.8.8 3.3 2 .5-1.2 1.8-2 3.3-2 2.6 0 4.7 2.1 4.7 4.8 0 5.6-8 10.9-8 10.9z" />
+        </svg>
+      </button>
+    </p>
+  </footer>
+
+  <!-- Easter Egg Modal -->
+  <div
+    id="easter-egg-modal"
+    class="easter-egg-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="easter-egg-text"
+    hidden
+  >
+    <div class="easter-egg-backdrop" data-close-modal></div>
+    <div class="easter-egg-card">
+      <button
+        id="easter-egg-close"
+        class="modal-close-btn"
+        type="button"
+        aria-label="Close hidden message"
+      >
+        ✕
+      </button>
+      <span class="easter-egg-sparkle" aria-hidden="true">✦</span>
+      <p id="easter-egg-text" class="easter-egg-quote">
+        Some things are easier to write in code,<br />
+        but some feelings come straight from the heart. ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- Main ES6 Module -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

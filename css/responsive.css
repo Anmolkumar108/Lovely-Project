@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-First Polish)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .cinema-hud {
+    padding: 0.95rem 1rem;
+  }
+
+  .chapter-title {
+    display: none;
+  }
+
+  .chapter-dots {
+    margin-left: 0.3rem;
+  }
+
+  .story-stage {
+    padding: 4.25rem 1.15rem 4rem;
+  }
+
+  .scene-envelope-wrap {
+    padding-top: 3.6rem;
+  }
+
+  .envelope {
+    width: min(340px, 90vw);
+    height: 226px;
+    margin-top: 4.2rem;
+  }
+
+  .letter-card {
+    min-height: 224px;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .letter-paragraph {
+    font-size: 0.77rem;
+    line-height: 1.4;
+  }
+
+  .letter-signature {
+    font-size: 0.74rem;
+  }
+
+  .envelope.is-open .letter-card {
+    transform: translateY(-106px) scale(1.01);
+  }
+
+  .notice-cards {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .notice-card {
+    min-height: 58px;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .code-editor-body {
+    padding: 1rem 0.9rem 1.2rem;
+    font-size: 0.76rem;
+  }
+
+  .code-line-numbers {
+    padding-right: 0.7rem;
+    margin-right: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-label {
+    display: none;
+  }
+
+  .music-btn {
+    padding: 0.35rem 0.65rem;
+  }
+
+  .choice-group {
+    grid-template-columns: 1fr;
+    max-width: 310px;
+  }
+
+  .footer-dedication {
+    display: none;
+  }
+
+  .story-stage {
+    padding: 3.9rem 1rem 3.1rem;
+  }
+
+  .envelope {
+    width: min(310px, 92vw);
+    height: 214px;
+    margin-top: 4.5rem;
+  }
+
+  .letter-card {
+    min-height: 214px;
+    padding: 0.85rem 0.95rem;
+  }
+
+  .letter-salutation {
+    font-size: 0.98rem;
+    margin-bottom: 0.38rem;
+  }
+
+  .letter-paragraph {
+    font-size: 0.73rem;
+    margin-bottom: 0.34rem;
+  }
+
+  .letter-signature {
+    font-size: 0.7rem;
+    margin-top: 0.42rem;
+  }
+
+  .envelope.is-open .letter-card {
+    transform: translateY(-98px) scale(1);
+  }
+}
+
+@media (max-height: 660px) {
+  .heart-emblem {
+    margin-bottom: 1rem;
+    transform: scale(0.85);
+  }
+
+  .poetic-stanzas {
+    gap: 0.85rem;
+  }
+
+  .scene-actions {
+    margin-top: 1.4rem;
+  }
+
+  .question-title {
+    margin-bottom: 1.4rem;
+  }
+}

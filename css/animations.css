@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Cinematic Animations & Reduced-Motion Support
+   ========================================================================== */
+
+@keyframes preloaderPulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -3%, 0) scale(1.06);
+  }
+}
+
+@keyframes heartBreath {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 14px rgba(241, 154, 189, 0.32));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 26px rgba(241, 154, 189, 0.56));
+  }
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.92;
+  }
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Applied Animation Classes */
+.preloader-orb {
+  animation: preloaderPulse 2s ease-in-out infinite;
+}
+
+.glow-purple {
+  animation: ambientDrift 18s ease-in-out infinite;
+}
+
+.glow-pink {
+  animation: ambientDrift 22s ease-in-out infinite reverse;
+}
+
+.glowing-heart-svg {
+  animation: heartBreath 3.4s ease-in-out infinite;
+}
+
+.heart-halo,
+.petal-halo,
+.star-halo {
+  animation: haloBreath 4s ease-in-out infinite;
+}
+
+.envelope:not(.is-open) {
+  animation: envelopeFloat 4.2s ease-in-out infinite;
+}
+
+.code-cursor {
+  animation: cursorBlink 0.9s steps(1, end) infinite;
+}
+
+.music-controls.is-playing:not(.is-muted) .music-bars span {
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.music-controls.is-playing:not(.is-muted) .music-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-controls.is-playing:not(.is-muted) .music-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.easter-egg-modal:not([hidden]) .easter-egg-card {
+  animation: modalRise 0.35s var(--transition-smooth) both;
+}
+
+/* Scene Transition Helper States (fallback when GSAP isn't used) */
+.scene-fade-in {
+  animation: sceneEnter 0.8s var(--transition-smooth) both;
+}
+
+@keyframes sceneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .envelope:not(.is-open) {
+    animation: none;
+  }
+}
